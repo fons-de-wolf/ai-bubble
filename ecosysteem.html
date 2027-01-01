@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Een interactief denkmodel van het AI-ecosysteem en het risico op een financiële bubbel.">
+<title>Het AI-ecosysteem en het risico op een financiële bubbel</title>
+<style>
+:root{--ink:#172a38;--muted:#526773;--paper:#f7f9fa;--line:#cbd8dd;--blue:#116277;--green:#16745f;--gold:#a6652e;--purple:#61537f;--hero:#102d3a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bb752f;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.03em;line-height:1.12}h1{font-size:clamp(2.2rem,4.6vw,4.25rem);max-width:980px}h2{font-size:clamp(1.65rem,2.7vw,2.25rem)}h3{font-size:1.05rem}.hero{background:var(--hero);color:white;padding:36px 5vw 38px}.hero-inner,main,footer .inner{max-width:1190px;margin:auto}.meta{font-size:.77rem;letter-spacing:.085em;text-transform:uppercase;color:#b9dadd;margin-bottom:16px}.hero h1{margin-bottom:13px}.hero .sub{font-size:clamp(1rem,1.7vw,1.24rem);color:#d0e7e9;max-width:850px}.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:.89rem}.hero a{color:#bcf0ec}.byline{font-size:.78rem;color:#c0dadd;margin-top:18px}main{padding:27px 24px 48px}.intro{font-size:1.12rem;max-width:940px;margin-bottom:26px}.section{border-bottom:1px solid var(--line);padding:24px 0}.section:first-of-type{padding-top:0}.section h2{margin-bottom:10px}.muted{color:var(--muted);font-size:.9rem}.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:20px;margin-top:15px}.diagram{display:grid;grid-template-columns:1fr 48px 1.07fr 48px 1.05fr 48px 1fr;gap:5px;align-items:stretch}.stage{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}.stage h3{font-size:.76rem;letter-spacing:.065em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}.node{width:100%;display:block;text-align:left;border:1px solid var(--line);border-left:4px solid var(--accent,var(--blue));border-radius:6px;background:var(--tint,#f0f6f7);color:var(--ink);padding:13px 10px;min-width:0;line-height:1.3;transition:opacity .15s,box-shadow .15s,background .15s}.node strong{display:block;font-size:.99rem;margin-bottom:5px}.node span{display:block;color:#435764;font-size:.82rem;line-height:1.4}.node.tech{--accent:var(--purple);--tint:#f3f0f7}.node.market{--accent:var(--blue);--tint:#edf5f6}.node.value{--accent:var(--green);--tint:#edf5f0}.node.risk{--accent:var(--gold);--tint:#fbf2e9}.node[aria-pressed=true]{box-shadow:0 0 0 2px var(--accent,var(--blue));background:white}.node.related{box-shadow:0 0 0 1px var(--accent,var(--blue))}.node.dimmed{opacity:.42}.node:hover{opacity:1;box-shadow:0 0 0 2px var(--accent,var(--blue))}.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;color:#527987;font-size:.64rem;line-height:1.15}.arrow b{font-size:1.6rem;line-height:1;font-weight:400}.arrow .down{display:none}.v-arrow{text-align:center;color:#64848a;font-size:.78rem;line-height:1.1}.feedback{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.feedback .node{height:100%}.feedback .node strong{font-size:.92rem}.legend{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0 0}.control{border:1px solid #97b1bc;color:var(--blue);background:#fff;border-radius:5px;padding:7px 12px;font-size:.83rem;font-weight:650}.control:hover{background:#e8f2f4}.detail{margin-top:13px;background:#eaf3f5;border-left:4px solid var(--blue);padding:14px 16px;min-height:110px}.detail h3{margin-bottom:4px;color:#174e60}.detail p{font-size:.93rem;max-width:90ch}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.card{background:white;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:6px;padding:16px;min-width:0}.card h3{margin:0 0 7px}.card p{font-size:.9rem;color:var(--muted)}.card:nth-child(2){border-top-color:var(--green)}.card:nth-child(3){border-top-color:var(--gold)}.time-label{font-size:.79rem;letter-spacing:.04em;color:var(--blue);font-weight:700;margin-bottom:4px}.quote{background:#e9f2f4;border-left:4px solid var(--blue);padding:13px 17px;margin-top:18px;font:1.12rem/1.45 Georgia,serif}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-top:12px}.check{padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}.check b{display:block;color:var(--blue);font-size:.86rem}.geo{display:flex;gap:12px;flex-wrap:wrap;font-size:.92rem;margin-top:16px;color:var(--muted)}.geo b{color:var(--ink)}details{border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 16px;margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--blue)}.model{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:15px}.field{margin-bottom:12px}.field label{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;font-weight:600}.field output{color:var(--blue);white-space:nowrap}input[type=range]{width:100%;accent-color:var(--blue);height:24px}.result{background:#edf5f5;border-radius:6px;padding:15px}.result .big{font-size:2.1rem;line-height:1.2;font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums;margin:5px 0 12px}.barrow{display:flex;justify-content:space-between;font-size:.8rem;margin:10px 0 2px}.track{height:13px;background:#dce7e9;border-radius:3px;overflow:hidden}.bar{height:100%;background:var(--blue);min-width:0}.bar.base{background:#8297a2}.small{font-size:.8rem;color:var(--muted);margin-top:10px}footer{background:var(--hero);color:#cde2e4;padding:22px 5vw;font-size:.83rem}footer .inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer a{color:#c5eeed}.print{float:right}.skip{position:absolute;left:-1000px}.skip:focus{left:10px;top:10px;background:white;padding:10px;z-index:10}[hidden]{display:none!important}
+.externalities{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:13px 15px;background:#f8fafb}.branch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}.branch h3{font-size:.92rem}.branch span{font-size:.8rem;color:var(--muted)}.effects{display:grid;grid-template-columns:1fr 1fr;gap:10px}.effects .node{height:100%}.net{margin-top:10px;font-size:.86rem;color:var(--ink)}.cross{margin-top:10px}
+@media print{.externalities{break-inside:avoid;padding:8px;margin-top:8px}.effects{grid-template-columns:1fr 1fr!important}.net{font-size:8pt}.branch span{font-size:7pt}}
+@media(max-width:700px){.effects{grid-template-columns:1fr}.branch{display:block}.branch span{display:block;margin:4px 0}.externalities{padding:10px}}
+@media(max-width:980px){.diagram{grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;gap:3px}.panel{padding:14px}.node{padding:10px 8px}.node strong{font-size:.9rem}.node span{font-size:.76rem}.arrow span{font-size:.59rem;overflow-wrap:anywhere;max-width:30px}}
+@media(max-width:700px){.hero{padding:28px 20px}main{padding:20px 16px 35px}.diagram{grid-template-columns:1fr;gap:7px}.stage{gap:7px}.stage h3{margin-top:3px}.stage .node{padding:11px 12px}.node strong{font-size:1rem}.node span{font-size:.84rem}.node[aria-pressed=true]::after{content:attr(data-explain);display:block;border-top:1px solid var(--line);margin-top:9px;padding-top:9px;font-size:.86rem;line-height:1.45;color:var(--ink)}.arrow{min-height:28px;flex-direction:row-reverse;gap:8px}.arrow span{font-size:.78rem;max-width:none}.arrow .right{display:none}.arrow .down{display:inline}.feedback,.grid3,.checks,.model{grid-template-columns:1fr}.legend{align-items:flex-start}.detail{min-height:0}.panel{padding:12px}.print{float:none;margin-top:8px}.intro{font-size:1rem}.section{padding:20px 0}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white;color:#111;font-size:10pt}.hero{background:white;color:#111;padding:0 0 14px}.hero h1{font-size:27pt}.hero .meta,.hero .sub,.hero .byline{color:#333}.hero .links,.print,.legend,.control,.detail,details,footer{display:none!important}main{max-width:none;padding:0}.section{padding:12px 0}.section h2{font-size:18pt}.intro{font-size:11pt;margin-bottom:11px}.panel{padding:9px;margin-top:7px;break-inside:avoid}.diagram{grid-template-columns:1fr 30px 1.05fr 30px 1fr 30px 1fr;gap:3px}.node{padding:8px;opacity:1!important;box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.node strong{font-size:10pt}.node span{font-size:8pt}.stage h3{font-size:8pt}.arrow{flex-direction:column}.arrow .right{display:inline}.arrow .down{display:none}.arrow span{font-size:7pt}.feedback{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}.checks{grid-template-columns:1fr 1fr}.card,.quote{break-inside:avoid}.section:last-child{border:0}.time-section{break-before:page}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar het diagram</a>
+<header class="hero"><div class="hero-inner">
+<div class="meta">Economische risicoanalyse · Denkmodel · 1 januari 2027 · Versie 1.1</div>
+<h1>Het AI-ecosysteem en het risico op een financiële bubbel</h1>
+<p class="sub">De wisselwerking tussen technologie, investeringen, wereldwijde vraag, maatschappelijke waarde en financieel rendement.</p>
+<nav class="links" aria-label="Gerelateerde publicaties"><a href="overzicht.html">Beknopte analyse ↗</a><a href="index.html">Uitgebreid dossier ↗</a></nav>
+<p class="byline">Initiatief en inhoudelijke sturing: Fons De Wolf · Uitwerking: ChatGPT (OpenAI)</p>
+</div></header>
+<main id="main">
+<div class="intro"><p><strong>Technologisch succes is geen garantie voor financieel succes.</strong></p><p style="margin-top:0.65em">Het risico op een AI-bubbel wordt bepaald door de verhouding tussen het geïnvesteerde kapitaal en de omvang, timing en verdeling van de toekomstige opbrengsten.</p></div>
+<section class="section" aria-labelledby="system-title">
+<h2 id="system-title">De samenhang in één beeld</h2>
+<p class="muted" id="interaction-note">De pijlen tonen de belangrijkste economische verbanden. Selecteer een onderdeel voor een korte toelichting.</p>
+<div class="panel">
+<div class="diagram" aria-label="Systeemdiagram van de AI-economie">
+<div class="stage"><h3>Drijvende krachten</h3>
+<button class="node" data-id="capital" aria-pressed="false"><strong>Kapitaal &amp; verwachtingen</strong><span>Aandeelhouders, banken, fondsen, bedrijfsreserves</span></button>
+<button class="node tech" data-id="technology" aria-pressed="false"><strong>Technologische evolutie</strong><span>Chips, modelefficiëntie, lokale AI, robotisering</span></button>
+</div>
+<div class="arrow" aria-hidden="true"><span>financiert / beïnvloedt</span><b class="right">→</b><b class="down">↓</b></div>
+<div class="stage"><h3>Aanbod &amp; spelers</h3>
+<button class="node tech" data-id="chips" aria-pressed="false"><strong>Chips &amp; hardware</strong><span>Nvidia, AMD, TSMC, ASML</span></button>
+<div class="v-arrow">↓ levert rekencapaciteit</div>
+<button class="node tech" data-id="cloud" aria-pressed="false"><strong>Infrastructuur</strong><span>Datacenters, hyperscalers en lokale verwerking</span></button>
+<div class="v-arrow">↓ ondersteunt training en gebruik</div>
+<button class="node tech" data-id="models" aria-pressed="false"><strong>Modellen &amp; onderzoek</strong><span>OpenAI, Anthropic, Google DeepMind, universiteiten</span></button>
+</div>
+<div class="arrow" aria-hidden="true"><span>maakt toepassingen mogelijk</span><b class="right">→</b><b class="down">↓</b></div>
+<div class="stage"><h3>Wereldwijde vraag</h3>
+<button class="node market" data-id="general" aria-pressed="false"><strong>Algemene AI</strong><span>Chatbots, AI-agenten, programmeren</span></button>
+<button class="node market" data-id="science" aria-pressed="false"><strong>Wetenschappelijke AI</strong><span>Geneesmiddelen, materialen, klimaat</span></button>
+<button class="node market" data-id="industry" aria-pressed="false"><strong>Industriële &amp; fysieke AI</strong><span>Robots, productie, logistiek</span></button>
+</div>
+<div class="arrow" aria-hidden="true"><span>creëert waarde</span><b class="right">→</b><b class="down">↓</b></div>
+<div class="stage"><h3>Economische uitkomst</h3>
+<button class="node value" data-id="value" aria-pressed="false"><strong>Directe economische meerwaarde</strong><span>Productiviteit, innovatie, lagere kosten, nieuwe activiteiten</span></button>
+<div class="v-arrow">↓ een deel kan omzet worden</div>
+<button class="node value" data-id="revenue" aria-pressed="false"><strong>Inkomsten leveranciers</strong><span>Hardware, cloud, modellen en toepassingen</span></button>
+<div class="v-arrow">↓ na kosten en kapitaallasten</div>
+<button class="node value" data-id="return" aria-pressed="false"><strong>Financieel rendement</strong><span>Voldoet het aan de verwachtingen?</span></button>
+</div>
+</div>
+<div class="externalities" id="maatschappelijke-effecten" aria-labelledby="externalities-title">
+<div class="branch"><h3 id="externalities-title">Maatschappelijke effecten van ontwikkeling en gebruik</h3><span>Naast de directe marktstromen, ook buiten de AI-sector</span></div>
+<div class="effects">
+<button class="node value" data-id="positive" aria-pressed="false"><strong>+ Positieve externaliteiten</strong><span>Kennisverspreiding, onderwijs, onderzoek, snellere verwerking en toegankelijkheid van kennis</span></button>
+<button class="node risk" data-id="negative" aria-pressed="false"><strong>− Negatieve externaliteiten en maatschappelijke kosten</strong><span>Energie en milieu, arbeidsmarkttransitie, privacy, informatiekwaliteit en veiligheidsrisico's</span></button>
+</div>
+<p class="net"><strong>Netto maatschappelijke meerwaarde</strong> = baten voor alle betrokkenen − maatschappelijke kosten. Positieve en negatieve externaliteiten tellen mee voor zover ze nog niet in die baten en kosten verrekend zijn. Niet alle effecten zijn in geld uit te drukken.</p>
+</div>
+<div class="feedback" aria-label="Terugkoppelingen naar de kapitaalmarkt">
+<button class="node value" data-id="growth" aria-pressed="false"><strong>↶ Voldoende rendement → nieuw kapitaal</strong><span>Groeiende inkomsten kunnen de investeringscyclus versterken.</span></button>
+<button class="node risk" data-id="crisis" aria-pressed="false"><strong>↶ Tegenvallend rendement → financiële correctie</strong><span>Kapitaalverliezen kunnen investeringen en vraag afremmen en via krediet, inkomen en werk de gewone economie raken.</span></button>
+</div>
+<div class="legend"><span class="muted" id="status">Alle onderdelen zichtbaar · kwalitatieve relaties, geen voorspelling</span><button class="control" id="reset-diagram">Toon alles</button></div>
+<div class="detail" aria-live="polite" aria-atomic="true"><h3 id="detail-title">Hoe het systeem lezen?</h3><p id="detail-text">Meer kapitaal maakt meer investeringen mogelijk. Betere technologie kan de vraag stimuleren, maar ook prijzen en de benodigde rekencapaciteit verlagen. Het financiële rendement bepaalt of de investeringsgolf financieel houdbaar blijkt. De netto maatschappelijke meerwaarde kan daar sterk van afwijken.</p></div>
+<noscript><p class="small">JavaScript is uitgeschakeld. Het volledige diagram en de uitgangswaarden blijven leesbaar; de selectie en schuifregelaars zijn niet actief.</p></noscript><p class="small" id="preview-note">In een bestandsvoorbeeld kunnen de interactieve onderdelen uitgeschakeld zijn. Open de HTML in een gewone webbrowser om ze te gebruiken.</p>
+</div>
+<p class="geo"><span><b>Geografie:</b> investeringen sterk geconcentreerd in de VS, maar vraag, concurrentie, waardecreatie en financiële risico's zijn wereldwijd.</span><span>Bedrijven kunnen actief zijn in meerdere lagen van het AI-ecosysteem; de pijlen zijn geen exclusieve leveringsrelaties.</span></p>
+<p class="muted cross">Een gedetailleerde uitwerking: <a href="index.html#markten">AI-markten en infrastructuur</a>, <a href="index.html#productiviteit">productiviteit en inkomsten</a>, <a href="index.html#systeemrisico">financiële systeemrisico’s</a>. Voor een beknopte bespreking: <a href="overzicht.html#investeringen">de investeringsgolf</a> en <a href="overzicht.html#rendement">het rendement</a>.</p>
+</section>
+<section class="section" aria-labelledby="welfare-title" id="welvaart">
+<h2 id="welfare-title">Economische meerwaarde is ruimer dan omzet</h2>
+<p>Een organisatie die met AI tijd bespaart, kan meer produceren, prijzen verlagen of middelen vrijmaken. De AI-leverancier ontvangt slechts wat de klant bereid is te betalen. Daarnaast kan kennis die sneller ontwikkeld, verwerkt of gedeeld wordt ook mensen en organisaties ten goede komen die de kosten van de AI-toepassing niet dragen. Zulke positieve externaliteiten zijn economisch relevant, ook wanneer er geen transactie tegenover staat.</p>
+<p style="margin-top:10px">Omgekeerd kan de ontwikkeling en het gebruik van AI kosten veroorzaken die niet volledig in de prijs van een AI-dienst zijn opgenomen: milieuschade door extra energie- en grondstoffengebruik, kosten van omscholing en werkloosheid tijdens de transitie, verlies van privacy, de verspreiding van misleidende informatie en veiligheidsproblemen. Niet elke arbeidsmarktverschuiving of energiekost is een externaliteit: het gaat om effecten die niet volledig door de veroorzaker worden gedragen of vergoed. De omvang en verdeling zijn afhankelijk van de toepassing en het beleid.</p>
+<div class="grid3">
+<article class="card"><h3>Waarde bij gebruikers</h3><p>Productiviteitswinst, betere dienstverlening, lagere prijzen en innovatie, na de eigen gebruiks- en aanpassingskosten.</p></article>
+<article class="card"><h3>Waarde en kosten voor de samenleving</h3><p>Ook niet-geprijsde baten en schade, zoals kennisverspreiding, milieueffecten en transitieproblemen, spelen mee.</p></article>
+<article class="card"><h3>Rendement voor investeerders</h3><p>Kasstromen na operationele kosten en noodzakelijke investeringen; voldoende en tijdig rendement is niet gegarandeerd.</p></article>
+</div>
+<div class="quote">Een grote maatschappelijke meerwaarde kan samengaan met een financieel verlies. Omgekeerd kan een winstgevende AI-toepassing maatschappelijke kosten veroorzaken die niet zichtbaar zijn in haar bedrijfsresultaten.</div>
+<p class="small">De maatschappelijke balans is een conceptueel kader, geen gemeten saldo of bbp-raming. Omzet is een betaling tussen actoren en wordt niet als extra maatschappelijke baat bovenop dezelfde waarde geteld. De financiële modellen in het <a href="index.html#model">uitgebreide dossier</a> berekenen een omzetdrempel, niet de netto maatschappelijke welvaart.</p>
+</section>
+<section class="section time-section" aria-labelledby="time-title">
+<h2 id="time-title">De tijdskloof: drie verschillende momenten</h2>
+<p class="muted">De drie AI-markten bestaan vandaag al. Het onzekere is vooral de timing en omvang van hun economische en financiële opbrengsten.</p>
+<div class="grid3">
+<article class="card"><div class="time-label">1 · Beschikbaarheid</div><h3>Technologisch bruikbaar</h3><p>Modellen, wetenschappelijke toepassingen en robots kunnen al operationeel zijn.</p></article>
+<article class="card"><div class="time-label">2 · Waardecreatie</div><h3>Economisch nuttig</h3><p>Breder gebruik kan productiviteit, besparingen, ontdekkingen en nieuwe producten opleveren, én maatschappelijke kosten veroorzaken.</p></article>
+<article class="card"><div class="time-label">3 · Rendement</div><h3>Financieel houdbaar</h3><p>De inkomsten moeten tijdig voldoende zijn om kosten, afschrijvingen en kapitaal te vergoeden.</p></article>
+</div>
+<p class="muted">Bij wetenschappelijke AI kunnen onderzoekscontracten al inkomsten opleveren, terwijl de opbrengsten van een nieuw geneesmiddel veel later komen. De momenten overlappen en verschillen per toepassing.</p>
+<div class="quote">Niet alleen hoeveel AI uiteindelijk zal opbrengen is bepalend, maar ook wanneer en bij wie die opbrengsten terechtkomen.</div>
+</section>
+<section class="section" aria-labelledby="tech-title">
+<h2 id="tech-title">Meer AI betekent niet automatisch meer datacenters</h2>
+<p class="muted">Efficiëntere chips en modellen verminderen de benodigde capaciteit per taak. Lokale AI kan centrale verwerking vervangen. Lagere kosten kunnen tegelijk zoveel extra gebruik uitlokken dat de totale vraag toch groeit (paradox van Jevons).</p>
+<details id="scenario"><summary>Verken het effect op centrale rekencapaciteit</summary>
+<div class="model"><div>
+<div class="field"><label for="usage">Aantal AI-taken <output id="usage-v">10×</output></label><input id="usage" type="range" min="1" max="30" value="10" step="1"></div>
+<div class="field"><label for="eff">Efficiëntie per taak <output id="eff-v">5×</output></label><input id="eff" type="range" min="1" max="20" value="5" step="1"></div>
+<div class="field"><label for="local">Naar lokale verwerking <output id="local-v">30%</output></label><input id="local" type="range" min="0" max="90" value="30" step="5"></div>
+<button class="control" id="reset-model">Herstel uitgangswaarden</button>
+</div><div class="result"><p class="muted">Centrale capaciteit · index vandaag = 100</p><p class="big" id="result">140</p><div class="barrow"><span>Vandaag</span><b>100</b></div><div class="track"><div class="bar base" id="base-bar" style="width:71.43%"></div></div><div class="barrow"><span>Scenario</span><b id="scenario-v">140</b></div><div class="track"><div class="bar" id="future-bar" style="width:100%"></div></div><p class="small" id="change">40% meer centrale rekencapaciteit.</p></div></div>
+<p class="small">Denkexperiment: index = 100 × gebruiksgroei ÷ efficiëntiewinst × resterend centraal aandeel. Uitgangspunt: alle beschouwde taken worden vandaag centraal verwerkt. Geen prognose; training, bestaande lokale verwerking en prijzen zijn niet afzonderlijk gemodelleerd.</p></details>
+</section>
+<section class="section" aria-labelledby="watch-title">
+<h2 id="watch-title">Wat opvolgen?</h2>
+<div class="checks">
+<div class="check"><b>Kapitaal &amp; inkomsten</b>Groeien inkomsten en rendement voldoende mee met investeringen?</div>
+<div class="check"><b>Vraag per markt</b>Wordt AI breed gebruikt én betaald, in alle drie de markten?</div>
+<div class="check"><b>Technologische efficiëntie</b>Compenseert extra gebruik lagere capaciteit per taak?</div>
+<div class="check"><b>Centrale versus lokale AI</b>Hoeveel werk verschuift naar apparaten en robots?</div>
+<div class="check"><b>Timing &amp; waardecreatie</b>Wanneer komen opbrengsten en bij wie? Veroudert hardware eerder?</div>
+<div class="check"><b>Maatschappelijke baten en kosten</b>Welke externe baten en schade ontstaan? Wie krijgt ze, wie betaalt ze en welke worden niet in marktprijzen weerspiegeld?</div><div class="check"><b>Financiële kwetsbaarheid</b>Wie draagt verliezen? Kunnen schulden, banken, fondsen en pensioenportefeuilles een schok versterken?</div>
+</div>
+<div class="quote">Een correctie in de kapitaalmarkt hoeft de uitrol van AI niet te stoppen. De omvang en verspreiding van de verliezen bepalen of zij een bredere economische crisis veroorzaakt.</div>
+</section>
+<section class="section" aria-labelledby="related-title">
+<h2 id="related-title">De drie delen van het dossier</h2>
+<div class="grid3">
+<article class="card"><h3><a href="index.html">AI: het risico van een financiële bubbel</a></h3><p>Uitgebreide historische, financiële en maatschappelijke risicoanalyse, inclusief bronnen en interactieve modellen.</p></article>
+<article class="card"><h3><a href="overzicht.html">AI: dreigt er een financiële bubbel?</a></h3><p>Beknopte versie met de belangrijkste inzichten en drie interactieve scenario’s.</p></article>
+<article class="card"><h3>Het AI-ecosysteem en het risico op een financiële bubbel</h3><p>Dit interactieve denkmodel visualiseert de onderlinge relaties. De pijlen en voorbeelden zijn kwalitatief, geen voorspelling.</p></article>
+</div><p class="small">Dit conceptuele model bouwt voort op de analyse met gegevenspeildatum 31 december 2026. De maatschappelijke uitbreiding van 1 januari 2027 introduceert geen nieuwe cijfermatige schattingen. <a href="index.html#bronnen">Bronnen, methodologie en auteursvermelding.</a></p>
+</section>
+<button class="control print" id="print" hidden>Afdrukken / bewaren als PDF</button>
+</main>
+<footer><div class="inner"><span>Fons De Wolf / ChatGPT (OpenAI) · Conceptueel denkmodel, geen financiële prognose</span><span><a href="index.html">Uitgebreide analyse</a> · <a href="overzicht.html">Beknopte analyse</a></span></div></footer>
+<script>
+(function(){
+"use strict";
+const info={
+capital:["Kapitaal en verwachtingen","Hoge verwachtingen trekken aandelenkapitaal, krediet en bedrijfsreserves aan. Dat financiert chips, infrastructuur en modelontwikkeling. Bij tegenvallend rendement kan nieuw kapitaal duurder of schaarser worden.",["chips","cloud","models","return","growth","crisis"]],
+technology:["Technologische evolutie","Krachtigere en zuinigere chips, efficiëntere modellen en lokale AI kunnen kosten verlagen. Robotisering creëert nieuwe toepassingen. Meer gebruik kan de besparingen per taak overtreffen; het netto-effect op centrale capaciteit is onzeker.",["chips","cloud","models","general","science","industry"]],
+chips:["Chips en hardware","Ontwerpers en producenten maken rekenkracht mogelijk. Snelle generatiewissels kunnen nieuwe toepassingen stimuleren, maar ook de economische levensduur van bestaande hardware verkorten.",["capital","technology","cloud","models"]],
+cloud:["Infrastructuur","Hyperscalers bouwen en verhuren centrale rekencapaciteit; ook gespecialiseerde aanbieders en lokale apparaten leveren rekenkracht. Hoge benutting is belangrijk, maar garandeert geen winstgevendheid.",["capital","technology","chips","models","general","science","industry","revenue"]],
+models:["Modellen en onderzoek","Modelontwikkelaars en onderzoeksinstellingen gebruiken rekencapaciteit om AI te ontwikkelen. Sommige bedrijven zijn ook actief in de ontwikkeling van chips of de exploitatie van datacenters. De toegang tot rekencapaciteit en financiering, evenals de concurrentie, beïnvloeden de financiële rendabiliteit van modelontwikkelaars.",["capital","technology","cloud","chips","general","science","industry","revenue"]],
+general:["Algemene AI","Chatbots, AI-agenten en kenniswerk leveren bijvoorbeeld abonnementen en API-inkomsten op. De onzekerheid zit vooral in betalingsbereidheid, concurrentie, kosten en marges.",["models","technology","cloud","value","revenue","positive","negative"]],
+science:["Wetenschappelijke AI","AI ondersteunt vandaag al ontdekkingen en onderzoek. Besparingen en onderzoekscontracten kunnen vroeg waarde en inkomsten opleveren; commerciële opbrengsten uit nieuwe producten kunnen veel later volgen.",["models","technology","cloud","value","revenue","positive","negative"]],
+industry:["Industriële en fysieke AI","Robotisering en automatisering creëren vraag in de fysieke economie. Training en simulatie kunnen centrale capaciteit vereisen, terwijl besturing vaak lokaal gebeurt. Inkomsten en baten hangen af van de toepassing.",["technology","models","cloud","value","revenue","positive","negative"]],
+value:["Directe economische meerwaarde","AI kan productiviteit verhogen, kosten verlagen en ontdekkingen mogelijk maken. Die baten komen ook bij gebruikers en afnemers terecht; ze worden niet volledig inkomsten van AI-leveranciers. Daarnaast moeten bredere maatschappelijke baten en kosten worden meegewogen.",["general","science","industry","revenue","positive","negative","crisis"]],
+positive:["Positieve externaliteiten","Onderwijs, snellere kennisverwerking, verspreiding van onderzoeksresultaten en toegankelijkheid van informatie kunnen ook derden baten die niet rechtstreeks voor de toepassing betalen. Alleen het niet reeds verrekende deel is een externaliteit. Deze baten zijn economisch relevant, ook zonder leverancieromzet.",["general","science","industry","value","negative"]],
+negative:["Negatieve externaliteiten en maatschappelijke kosten","AI kan milieu- en energiekosten, kosten van arbeidsmarkttransitie, privacyverlies, misleidende informatie en veiligheidsrisico’s veroorzaken. Voor zover die lasten door derden worden gedragen en niet in marktprijzen worden verrekend, zijn het negatieve externaliteiten. Ook betaalde aanpassingskosten behoren in een maatschappelijke kosten-batenafweging.",["general","science","industry","value","positive","crisis"]],
+revenue:["Inkomsten van leveranciers","Hardwareverkoop, verhuur van rekenkracht, licenties en diensten leveren inkomsten op. Binnen de waardeketen zijn de inkomsten van de ene partij vaak de kosten van een andere: optellen zonder consolidatie kan dubbeltellen.",["cloud","models","general","science","industry","value","return"]],
+return:["Financieel rendement","Inkomsten moeten operationele kosten, afschrijvingen en financiering dekken en voldoende rendement bieden op het geïnvesteerde kapitaal. Timing en prijsconcurrentie zijn bepalend.",["capital","revenue","growth","crisis"]],
+growth:["Voldoende rendement","Als inkomsten en rendement de verwachtingen dragen, kan kapitaal opnieuw beschikbaar komen voor investeringen. Dat maakt verdere groei mogelijk, maar garandeert die niet.",["capital","return","chips","cloud","models"]],
+crisis:["Financiële correctie","Tegenvallend rendement kan waarderingen en investeringen drukken. Schulden, onderlinge financiële blootstelling, pensioenportefeuilles en vermogenseffecten kunnen verliezen doorgeven aan bedrijven, burgers en overheden.",["return","capital","value","revenue","negative"]]
+};
+const nodes=Array.from(document.querySelectorAll(".node")), title=document.getElementById("detail-title"), copy=document.getElementById("detail-text"), status=document.getElementById("status");
+const original=[title.textContent,copy.textContent,status.textContent];
+function select(id){
+const item=info[id]; if(!item)return;
+nodes.forEach(n=>{const key=n.dataset.id, active=key===id, related=item[2].includes(key);n.setAttribute("aria-pressed",String(active));n.setAttribute("data-explain",active?item[1]:"");n.classList.toggle("related",!active&&related);n.classList.toggle("dimmed",!active&&!related)});
+title.textContent=item[0]; copy.textContent=item[1]; status.textContent="Gemarkeerd: geselecteerd onderdeel en belangrijkste relaties";
+}
+function reset(){nodes.forEach(n=>{n.setAttribute("aria-pressed","false");n.classList.remove("related","dimmed")});title.textContent=original[0];copy.textContent=original[1];status.textContent=original[2]}
+nodes.forEach(n=>n.addEventListener("click",()=>n.getAttribute("aria-pressed")==="true"?reset():select(n.dataset.id)));
+document.getElementById("reset-diagram").addEventListener("click",reset);
+const get=id=>document.getElementById(id),fmt=n=>n.toLocaleString("nl-BE",{maximumFractionDigits:1});
+function update(){
+const u=+get("usage").value,e=+get("eff").value,l=+get("local").value,q=100*u/e*(1-l/100),max=Math.max(q,100),delta=q-100;
+get("usage-v").textContent=fmt(u)+"×";get("eff-v").textContent=fmt(e)+"×";get("local-v").textContent=fmt(l)+"%";
+get("result").textContent=fmt(q);get("scenario-v").textContent=fmt(q);
+get("base-bar").style.width=(100/max*100)+"%";get("future-bar").style.width=(q/max*100)+"%";
+get("change").textContent=Math.abs(delta)<.00001?"Dezelfde centrale rekencapaciteit.":fmt(Math.abs(delta))+"% "+(delta>0?"meer":"minder")+" centrale rekencapaciteit.";
+}
+["usage","eff","local"].forEach(id=>get(id).addEventListener("input",update));
+get("reset-model").addEventListener("click",()=>{get("usage").value=10;get("eff").value=5;get("local").value=30;update()});
+get("preview-note").hidden=true;get("print").hidden=false;get("print").addEventListener("click",()=>window.print());update();
+})();
+</script>
+</body></html>
